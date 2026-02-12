@@ -1,12 +1,11 @@
 import { useState, useCallback, useEffect } from "react";
 
 function App() {
-  const [length, setLength] = useState(8);
+  const [length, setLength] = useState(9);
   const [numberAllowed, setNumberAllowed] = useState(false);
   const [charAllowed, setCharAllowed] = useState(false);
   const [password, setPassword] = useState("");
 
-  // ✅ useCallback here
   const generatePassword = useCallback(() => {
     let pass = "";
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -21,26 +20,25 @@ function App() {
 
     setPassword(pass);
   }, [length, numberAllowed, charAllowed]);
- 
 
-  // Auto generate when dependency changes
   useEffect(() => {
     generatePassword();
   }, [generatePassword]);
 
   return (
-    <div className="p-6 bg-amber-950 Class
-text-white">
+    <div className="px-4 py-2 rounded">
       <h1>Password Generator</h1>
-
+      <div>
       <input
         type="text"
         value={password}
         readOnly
-        className="border p-2 w-full"
+        className="border p-2 w-200"
       />
-
-
+     <button className="bg-blue-500 text-white px-4 py-2 rounded">
+  Copy
+</button>
+</div>
       <div className="mt-4">
         <input
           type="range"
